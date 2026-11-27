@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - msgpackr-extract
+
+autoInstallPeers: false
+dedupePeerDependents: true

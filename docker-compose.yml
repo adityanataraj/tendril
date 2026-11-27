@@ -1,0 +1,85 @@
+# Tendril: one-command self-hosting.
+#
+#   cp .env.example .env      # then set SECRET_KEY, ADMIN_EMAIL, ADMIN_PASSWORD
+#   docker compose up -d
+#   open http://localhost:3000
+#
+# Optional demo data:  docker compose run --rm api node dist/seed.js
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://tendril:${POSTGRES_PASSWORD:-tendril}@postgres:5432/tendril
+  REDIS_URL: redis://redis:6379
+  APP_URL: ${APP_URL:-http://localhost:3000}
+  SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env (any long random string)}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  OIDC_ISSUER: ${OIDC_ISSUER:-}
+  OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+  OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+  OIDC_DEFAULT_ROLE: ${OIDC_DEFAULT_ROLE:-csm}
+  OIDC_ONLY: ${OIDC_ONLY:-false}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tendril
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tendril}
+      POSTGRES_DB: tendril
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tendril"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: { context: ., target: api }
+    image: tendril-api
+    restart: unless-stopped
+    environment: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    # Expose the API directly if you send high event volume and want to skip the web proxy.
+    # ports: ["4000:4000"]
+
+  worker:
+    build: { context: ., target: api }
+    image: tendril-api
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    environment:
+      <<: *app-env
+      SKIP_MIGRATIONS: "true"
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: { context: ., target: web }
+    image: tendril-web
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  redis-data:

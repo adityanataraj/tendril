@@ -1,0 +1,17 @@
+# Just the databases, for local development:  docker compose -f docker-compose.dev.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tendril
+      POSTGRES_PASSWORD: tendril
+      POSTGRES_DB: tendril
+    ports: ["5432:5432"]
+    volumes:
+      - ./.docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+      - postgres-dev:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  postgres-dev:

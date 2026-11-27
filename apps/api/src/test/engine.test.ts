@@ -243,6 +243,7 @@ describe("HubSpot", () => {
     const owner = await makeUser("csm", "rep@test.dev");
     await saveIntegration("hubspot", { enabled: true, secrets: { accessToken: "pat-123" } });
     const [existing] = await getDb().insert(companies).values({ name: "Old name", domain: "acme.com", mrrCents: 500 }).returning();
+    const [named] = await getDb().insert(companies).values({ name: "Beta Corp (set in Tendril)", domain: "beta.com" }).returning();
     const r = await syncHubSpot(
       fakeFetch({
         "/crm/v3/owners": { results: [{ id: "77", email: "REP@test.dev" }] },
@@ -250,6 +251,8 @@ describe("HubSpot", () => {
           results: [
             { id: "h1", properties: { name: "Acme", domain: "acme.com", hubspot_owner_id: "77" } },
             { id: "h2", properties: { name: "NewCo", domain: "newco.com", hubspot_owner_id: null } },
+            { id: "h3", properties: { name: "", domain: "beta.com", hubspot_owner_id: null } },
+            { id: "h4", properties: { name: null, domain: "noname.com", hubspot_owner_id: null } },
           ],
         },
         "/crm/v3/objects/contacts": {
@@ -260,7 +263,12 @@ describe("HubSpot", () => {
         },
       }),
     );
-    expect(r).toEqual({ companiesCreated: 1, companiesUpdated: 1, contactsUpserted: 1, contactsSkipped: 1 });
+    expect(r).toEqual({ companiesCreated: 2, companiesUpdated: 2, contactsUpserted: 1, contactsSkipped: 1 });
+    // A blank HubSpot name never overwrites a real one; new nameless companies fall back to the domain
+    const [beta] = await getDb().select().from(companies).where(eq(companies.id, named.id));
+    expect(beta).toMatchObject({ name: "Beta Corp (set in Tendril)", hubspotId: "h3" });
+    const [noname] = await getDb().select().from(companies).where(eq(companies.hubspotId, "h4"));
+    expect(noname.name).toBe("noname.com");
     const [acme] = await getDb().select().from(companies).where(eq(companies.id, existing.id));
     expect(acme).toMatchObject({ name: "Acme", hubspotId: "h1", ownerId: owner.id, mrrCents: 500 });
     const people = await getDb().select().from(contacts).where(eq(contacts.companyId, existing.id));

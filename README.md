@@ -94,12 +94,12 @@ Each component scores 0–100. Weights and band thresholds are configurable in *
 | Component | Default weight | How it's scored |
 | --- | --- | --- |
 | Product usage | 40 | 70% seat adoption (active users in 30 days ÷ seats), 30% trend vs the previous 30 days |
-| CSM engagement | 15 | Full score if a note, email, meeting or call was logged within 14 days, falling to 0 by day 60 |
+| CSM engagement | 15 | Full score if a note, email, meeting or call was logged within 14 days, falling to 0 by day 60. No data if nothing has ever been logged. |
 | NPS | 15 | Promoters (9–10) 100, passives (7–8) 65, detractors 0–40 |
 | Support | 15 | 100 minus 15 per open ticket |
 | Payments | 15 | OK 100, overdue 40, failed 0 |
 
-If a component has no data (say a customer has never answered an NPS survey), its weight is shared among the others. Green is 70 or above and amber is 40 or above by default.
+If a component has no data (say a customer has never answered an NPS survey), its weight is shared among the others. A brand-new company with no data at all shows as "Not scored" rather than red. Green is 70 or above and amber is 40 or above by default.
 
 ## Configuration
 

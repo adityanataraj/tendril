@@ -47,7 +47,7 @@ export default function SettingsPage() {
 
 const COMPONENT_HELP: Record<string, string> = {
   usage: "Share of seats active in the last 30 days (70%) and event trend vs the previous 30 days (30%).",
-  engagement: "Days since the last logged note, email, meeting or call. Full score within 14 days.",
+  engagement: "Days since the last logged note, email, meeting or call. Full score within 14 days; no data if nothing has been logged.",
   nps: "Latest NPS response: promoters 100, passives 65, detractors 0–40.",
   support: "Open tickets: 100 with none, minus 15 per ticket.",
   payment: "OK 100, overdue 40, failed 0.",

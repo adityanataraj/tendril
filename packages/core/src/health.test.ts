@@ -60,6 +60,22 @@ describe("health score", () => {
     expect(r.band).toBeNull();
   });
 
+  it("leaves a brand-new company with no data unscored instead of red", () => {
+    const r = computeHealth({
+      seats: null,
+      contactCount: 3,
+      activeUsers30d: 0,
+      eventsLast30d: 0,
+      eventsPrev30d: 0,
+      hasUsageData: false,
+      daysSinceLastActivity: null,
+      nps: null,
+      openTickets: null,
+      paymentStatus: "unknown",
+    });
+    expect(r).toEqual({ score: null, band: null, components: {} });
+  });
+
   it("respects custom thresholds", () => {
     const cfg = { ...DEFAULT_HEALTH_CONFIG, thresholds: { green: 99, amber: 50 } };
     expect(computeHealth(base, cfg).band).toBe("amber");
@@ -69,7 +85,7 @@ describe("health score", () => {
     expect(scoreEngagement({ ...base, daysSinceLastActivity: 14 }, 60)).toBe(100);
     expect(scoreEngagement({ ...base, daysSinceLastActivity: 37 }, 60)).toBe(50);
     expect(scoreEngagement({ ...base, daysSinceLastActivity: 60 }, 60)).toBe(0);
-    expect(scoreEngagement({ ...base, daysSinceLastActivity: null }, 60)).toBe(0);
+    expect(scoreEngagement({ ...base, daysSinceLastActivity: null }, 60)).toBeUndefined();
   });
 
   it("maps NPS buckets", () => {

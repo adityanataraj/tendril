@@ -77,7 +77,9 @@ export function scoreUsage(i: HealthInputs): number | undefined {
 }
 
 export function scoreEngagement(i: HealthInputs, windowDays: number): number | undefined {
-  if (i.daysSinceLastActivity === null) return 0;
+  // Never contacted = unknown, not zero: a brand-new account shouldn't look at-risk.
+  // (The "No CSM activity" playbook trigger still catches untouched accounts.)
+  if (i.daysSinceLastActivity === null) return undefined;
   const fresh = 14;
   if (i.daysSinceLastActivity <= fresh) return 100;
   if (i.daysSinceLastActivity >= windowDays) return 0;

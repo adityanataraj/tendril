@@ -62,7 +62,7 @@ export async function syncHubSpot(fetchImpl: typeof fetch = fetch) {
       properties: "name,domain,hubspot_owner_id",
     })) {
       const p = c.properties;
-      const name = p.name?.trim() || p.domain || `HubSpot company ${c.id}`;
+      const hsName = p.name?.trim() || null;
       const domain = p.domain?.trim().toLowerCase() || null;
       const ownerId = p.hubspot_owner_id ? ownerMap.get(p.hubspot_owner_id) : undefined;
       let [existing] = await db.select().from(companies).where(eq(companies.hubspotId, c.id));
@@ -70,7 +70,9 @@ export async function syncHubSpot(fetchImpl: typeof fetch = fetch) {
       if (existing) {
         await updateCompany(
           existing.id,
-          { name, domain, ...(ownerId ? { ownerId } : {}) },
+          // Only overwrite with values HubSpot actually has, so a blank HubSpot field
+          // never wipes a name or domain set in Tendril (CSV, API or by hand).
+          { ...(hsName ? { name: hsName } : {}), ...(domain ? { domain } : {}), ...(ownerId ? { ownerId } : {}) },
           ACTOR,
           "hubspot",
         );
@@ -78,6 +80,7 @@ export async function syncHubSpot(fetchImpl: typeof fetch = fetch) {
         hsToLocal.set(c.id, existing.id);
         result.companiesUpdated++;
       } else {
+        const name = hsName ?? domain ?? `HubSpot company ${c.id}`;
         const created = await createCompany({ name, domain, ownerId: ownerId ?? null }, ACTOR, "hubspot");
         await db.update(companies).set({ hubspotId: c.id }).where(eq(companies.id, created.id));
         hsToLocal.set(c.id, created.id);

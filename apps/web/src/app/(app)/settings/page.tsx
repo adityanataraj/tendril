@@ -437,7 +437,7 @@ const PROVIDER_INFO = {
   hubspot: {
     name: "HubSpot",
     blurb: "Pulls companies, contacts and owners every 6 hours. HubSpot owners are matched to Tendril users by email.",
-    secrets: [{ key: "accessToken", label: "Private app access token", hint: "scopes: crm.objects.companies.read, contacts.read, owners.read" }],
+    secrets: [{ key: "accessToken", label: "Access token", hint: "static auth token from a HubSpot app (or a legacy private app); read scopes for companies, contacts, owners" }],
   },
   stripe: {
     name: "Stripe",

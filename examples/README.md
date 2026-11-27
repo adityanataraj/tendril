@@ -25,3 +25,9 @@ through the same paths real data uses: CSV import, the tracking API and the REST
 4. **Rescore** with Settings → Health score → Save and rescore, or wait for the hourly run.
 
 Re-running the script is safe: duplicate events are ignored.
+
+## Through HubSpot instead
+
+`hubspot-import.csv` has the same 22 companies with 3 contacts each, in HubSpot's import
+format. Import it in HubSpot (Import → File from computer → One file → Contacts and
+Companies), then connect HubSpot in Tendril. See the HubSpot section in the main README.

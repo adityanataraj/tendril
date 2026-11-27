@@ -119,6 +119,8 @@ All configuration is through environment variables. See [`.env.example`](.env.ex
 
 Integration credentials (HubSpot, Stripe, Slack) are entered in **Settings → Integrations** and stored encrypted.
 
+**HubSpot access token:** HubSpot stopped allowing new legacy private apps in October 2026. Create an app with the HubSpot CLI instead (`npm install -g @hubspot/cli`, `hs account auth`, `hs project create`), choosing **App**, **private** distribution and **static** auth. In `app-hsmeta.json`, set `requiredScopes` to `crm.objects.companies.read`, `crm.objects.contacts.read` and `crm.objects.owners.read`, then run `hs project upload`. Install the app from its **Distribution** tab, and copy its static access token into Tendril. Existing legacy private app tokens work too.
+
 ## Local development
 
 You need Node 22+ and pnpm 10, plus PostgreSQL and Redis. The quickest way to get the databases (including the `tendril_test` database) is `docker compose -f docker-compose.dev.yml up -d`.

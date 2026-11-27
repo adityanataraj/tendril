@@ -1,23 +1,23 @@
 name,domain,external_id,plan,seats,arr,start_date,renewal_date,status,owner_email,nps,open_tickets,industry,region
-Brightpath Learning,brightpath.example,acct_2001,Growth,40,36000,2025-09-02,2027-09-02,active,maya@tendril.dev,9,0,SaaS,NA
-Copperleaf Dental Group,copperleaf.example,acct_2002,Starter,8,6000,2026-02-26,2027-02-26,active,luis@tendril.dev,8,1,Healthcare,NA
-Halcyon Freight,halcyon.example,acct_2003,Enterprise,180,168000,2025-06-21,2027-06-21,active,sara@tendril.dev,7,2,Logistics,EMEA
-Marigold Hotels,marigold.example,acct_2004,Growth,55,48000,2024-10-02,2027-10-02,active,maya@tendril.dev,4,4,Media,APAC
-Northstar Credit Union,northstar.example,acct_2005,Enterprise,220,210000,2026-06-11,2027-06-11,active,luis@tendril.dev,9,1,Finance,NA
-Oakridge Clinics,oakridge.example,acct_2006,Growth,35,30000,2026-05-17,2027-05-17,active,sara@tendril.dev,6,3,Healthcare,NA
-Pebble and Pine Retail,pebble.example,acct_2007,Starter,12,8400,2025-01-28,2027-01-28,active,maya@tendril.dev,10,0,Retail,EMEA
-Quillstone Publishing,quillstone.example,acct_2008,Starter,10,7200,2026-04-25,2027-04-25,active,luis@tendril.dev,3,5,Media,EMEA
-Riverbend Foods,riverbend.example,acct_2009,Growth,60,54000,2025-07-21,2027-07-21,active,sara@tendril.dev,8,1,Manufacturing,LATAM
-Saltmarsh Analytics,saltmarsh.example,acct_2010,Growth,28,26400,2024-12-11,2026-12-11,active,maya@tendril.dev,9,0,SaaS,EMEA
-Thornfield Legal,thornfield.example,acct_2011,Growth,24,21600,2026-06-01,2027-06-01,active,luis@tendril.dev,5,2,Finance,NA
-Upland Solar,upland.example,acct_2012,Enterprise,140,132000,2025-02-26,2027-02-26,active,sara@tendril.dev,8,1,Manufacturing,NA
-Velvet Room Studios,velvet.example,acct_2013,Starter,6,4800,2025-12-23,2026-12-23,active,maya@tendril.dev,7,0,Media,NA
-Westwind Charter,westwind.example,acct_2014,Growth,45,39600,2026-06-22,2027-06-22,active,luis@tendril.dev,2,6,Logistics,APAC
-Yellowtail Seafood Co,yellowtail.example,acct_2015,Starter,9,6600,2026-05-03,2027-05-03,active,sara@tendril.dev,8,0,Retail,APAC
-Zenith Biologics,zenith.example,acct_2016,Enterprise,260,252000,2025-05-12,2027-05-12,active,maya@tendril.dev,9,2,Healthcare,EMEA
-Arbor Insurance,arbor.example,acct_2017,Growth,50,45000,2025-05-28,2027-05-28,active,luis@tendril.dev,6,2,Finance,EMEA
-Bramble Robotics,bramble.example,acct_2018,Growth,32,28800,2026-05-20,2027-05-20,active,sara@tendril.dev,9,1,Manufacturing,NA
-Cascade Property Mgmt,cascade.example,acct_2019,Starter,14,9600,2025-11-26,2027-11-26,active,maya@tendril.dev,5,3,Retail,NA
-Driftline Telecom,driftline.example,acct_2020,Enterprise,300,288000,2026-04-29,2027-04-29,active,luis@tendril.dev,4,7,SaaS,LATAM
-Elmstead Schools,elmstead.example,acct_2021,Starter,20,0,2026-11-16,,trial,sara@tendril.dev,,0,SaaS,NA
-Foxglove Fintech,foxglove.example,acct_2022,Growth,30,0,2026-11-18,,trial,maya@tendril.dev,,0,Finance,EMEA
+Brightpath Learning,brightpath.example.com,acct_2001,Growth,40,36000,2025-09-02,2027-09-02,active,maya@tendril.dev,9,0,SaaS,NA
+Copperleaf Dental Group,copperleaf.example.com,acct_2002,Starter,8,6000,2026-02-26,2027-02-26,active,luis@tendril.dev,8,1,Healthcare,NA
+Halcyon Freight,halcyon.example.com,acct_2003,Enterprise,180,168000,2025-06-21,2027-06-21,active,sara@tendril.dev,7,2,Logistics,EMEA
+Marigold Hotels,marigold.example.com,acct_2004,Growth,55,48000,2024-10-02,2027-10-02,active,maya@tendril.dev,4,4,Media,APAC
+Northstar Credit Union,northstar.example.com,acct_2005,Enterprise,220,210000,2026-06-11,2027-06-11,active,luis@tendril.dev,9,1,Finance,NA
+Oakridge Clinics,oakridge.example.com,acct_2006,Growth,35,30000,2026-05-17,2027-05-17,active,sara@tendril.dev,6,3,Healthcare,NA
+Pebble and Pine Retail,pebble.example.com,acct_2007,Starter,12,8400,2025-01-28,2027-01-28,active,maya@tendril.dev,10,0,Retail,EMEA
+Quillstone Publishing,quillstone.example.com,acct_2008,Starter,10,7200,2026-04-25,2027-04-25,active,luis@tendril.dev,3,5,Media,EMEA
+Riverbend Foods,riverbend.example.com,acct_2009,Growth,60,54000,2025-07-21,2027-07-21,active,sara@tendril.dev,8,1,Manufacturing,LATAM
+Saltmarsh Analytics,saltmarsh.example.com,acct_2010,Growth,28,26400,2024-12-11,2026-12-11,active,maya@tendril.dev,9,0,SaaS,EMEA
+Thornfield Legal,thornfield.example.com,acct_2011,Growth,24,21600,2026-06-01,2027-06-01,active,luis@tendril.dev,5,2,Finance,NA
+Upland Solar,upland.example.com,acct_2012,Enterprise,140,132000,2025-02-26,2027-02-26,active,sara@tendril.dev,8,1,Manufacturing,NA
+Velvet Room Studios,velvet.example.com,acct_2013,Starter,6,4800,2025-12-23,2026-12-23,active,maya@tendril.dev,7,0,Media,NA
+Westwind Charter,westwind.example.com,acct_2014,Growth,45,39600,2026-06-22,2027-06-22,active,luis@tendril.dev,2,6,Logistics,APAC
+Yellowtail Seafood Co,yellowtail.example.com,acct_2015,Starter,9,6600,2026-05-03,2027-05-03,active,sara@tendril.dev,8,0,Retail,APAC
+Zenith Biologics,zenith.example.com,acct_2016,Enterprise,260,252000,2025-05-12,2027-05-12,active,maya@tendril.dev,9,2,Healthcare,EMEA
+Arbor Insurance,arbor.example.com,acct_2017,Growth,50,45000,2025-05-28,2027-05-28,active,luis@tendril.dev,6,2,Finance,EMEA
+Bramble Robotics,bramble.example.com,acct_2018,Growth,32,28800,2026-05-20,2027-05-20,active,sara@tendril.dev,9,1,Manufacturing,NA
+Cascade Property Mgmt,cascade.example.com,acct_2019,Starter,14,9600,2025-11-26,2027-11-26,active,maya@tendril.dev,5,3,Retail,NA
+Driftline Telecom,driftline.example.com,acct_2020,Enterprise,300,288000,2026-04-29,2027-04-29,active,luis@tendril.dev,4,7,SaaS,LATAM
+Elmstead Schools,elmstead.example.com,acct_2021,Starter,20,0,2026-11-16,,trial,sara@tendril.dev,,0,SaaS,NA
+Foxglove Fintech,foxglove.example.com,acct_2022,Growth,30,0,2026-11-18,,trial,maya@tendril.dev,,0,Finance,EMEA

@@ -50,6 +50,7 @@ services:
   api:
     build: { context: ., target: api }
     image: tendril-api
+    pull_policy: build
     restart: unless-stopped
     environment: *app-env
     depends_on:
@@ -61,6 +62,7 @@ services:
   worker:
     build: { context: ., target: api }
     image: tendril-api
+    pull_policy: build
     restart: unless-stopped
     command: ["node", "dist/worker.js"]
     environment:
@@ -72,6 +74,7 @@ services:
   web:
     build: { context: ., target: web }
     image: tendril-web
+    pull_policy: build
     restart: unless-stopped
     environment:
       API_URL: http://api:4000
